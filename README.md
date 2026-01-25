@@ -29,3 +29,5 @@ helm upgrade --install microservice helm/microservice --set image.repository=<EC
 
 ## Access
 Service type is **LoadBalancer** deployed in public subnets, accessible via the ELB DNS name. Nodes in private subnets use **NAT Gateway** for outbound (ECR pulls, updates). IGW provides internet ingress to the load balancer.
+
+# Sample
