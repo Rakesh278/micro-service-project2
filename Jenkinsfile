@@ -16,7 +16,7 @@ pipeline {
     }
 
     stage('Terraform Init & Apply Infra') {
-      when { branch 'origin/feature' } // run infra on origin/feature branch
+      when { branch 'feature' } // run infra on feature branch
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
@@ -31,14 +31,14 @@ pipeline {
     }
 
     stage('Build & Unit Test') {
-      when { branch 'origin/feature' }
+      when { branch 'feature' }
       steps {
         sh 'mvn -q -f app/pom.xml clean package'
       }
     }
 
     stage('Login to ECR') {
-      when { branch 'origin/feature' }
+      when { branch 'feature' }
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
@@ -58,21 +58,21 @@ pipeline {
     }
 
     stage('Build Image') {
-      when { branch 'origin/feature' }
+      when { branch 'feature' }
       steps {
         sh 'docker build -t ${ECR_REPO}:${IMAGE_TAG} app'
       }
     }
 
     stage('Push Image') {
-      when { branch 'origin/feature' }
+      when { branch 'feature' }
       steps {
         sh 'docker push ${ECR_REPO}:${IMAGE_TAG}'
       }
     }
 
     stage('Deploy to EKS via Helm') {
-      when { branch 'origin/feature' }
+      when { branch 'feature' }
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
