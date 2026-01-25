@@ -8,9 +8,13 @@ pipeline {
     timestamps()
     disableConcurrentBuilds()
   }
-  stages {
-
-    stage('Checkout') {
+  stages{
+  stage('Workspace Cleanup') {
+  steps {
+    deleteDir()
+  }
+  }
+    stage('Checkout') { 
       steps {
         checkout scm
       }
@@ -36,8 +40,8 @@ pipeline {
                           credentialsId: 'aws-creds']]) {
           sh '''
             cd terraform/infra
-            rm -rf .terraform .terraform.lock.hcl
             terraform init -upgrade -input=false
+            terraform providers
             terraform plan -out=tfplan
             terraform apply -auto-approve tfplan
           '''
