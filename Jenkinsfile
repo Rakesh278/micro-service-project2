@@ -20,7 +20,7 @@ pipeline {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
           sh '''
-            cd infra
+            cd terraform/infra
             terraform init -input=false
             terraform plan -out=tfplan
             terraform apply -auto-approve tfplan
@@ -41,7 +41,7 @@ pipeline {
                           credentialsId: 'aws-creds']]) {
           script {
             def ECR_REPO = sh(
-              script: "cd infra && terraform output -raw ecr_repo_url",
+              script: "cd terraform/infra && terraform output -raw ecr_repo_url",
               returnStdout: true
             ).trim()
             env.ECR_REPO = ECR_REPO  // save for later stages
