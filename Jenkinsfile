@@ -36,7 +36,8 @@ pipeline {
                           credentialsId: 'aws-creds']]) {
           sh '''
             cd terraform/infra
-            terraform init -input=false
+            rm -rf .terraform .terraform.lock.hcl
+            terraform init -upgrade -input=false
             terraform plan -out=tfplan
             terraform apply -auto-approve tfplan
           '''
