@@ -9,9 +9,24 @@ pipeline {
     disableConcurrentBuilds()
   }
   stages {
+
     stage('Checkout') {
       steps {
         checkout scm
+      }
+    }
+
+    // Bootstrap stage to create S3 + DynamoDB for Terraform backend
+    stage('Bootstrap Backend') {
+      steps {
+        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
+                          credentialsId: 'aws-creds']]) {
+          sh '''
+            cd terraform/bootstrap
+            terraform init -input=false
+            terraform apply -auto-approve
+          '''
+        }
       }
     }
 
@@ -44,7 +59,7 @@ pipeline {
               script: "cd terraform/infra && terraform output -raw ecr_repo_url",
               returnStdout: true
             ).trim()
-            env.ECR_REPO = ECR_REPO  // save for later stages
+            env.ECR_REPO = ECR_REPO
             sh """
               aws ecr get-login-password --region ${AWS_DEFAULT_REGION} \
                 | docker login --username AWS --password-stdin ${ECR_REPO}
@@ -80,6 +95,7 @@ pipeline {
       }
     }
   }
+
   post {
     failure {
       echo 'Build or deploy failed.'
