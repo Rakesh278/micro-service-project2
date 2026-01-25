@@ -28,7 +28,6 @@ pipeline {
           sh '''
             cd terraform/bootstrap
             terraform init -input=false
-            terraform apply -auto-approve
           '''
         }
       }
