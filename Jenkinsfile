@@ -39,7 +39,7 @@ pipeline {
                           credentialsId: 'aws-creds']]) {
           sh '''
             cd terraform/infra
-            terraform init -upgrade -input=false
+            terraform init -upgrade -reconfigure -input=false
             terraform providers
             terraform plan -out=tfplan
             terraform apply -auto-approve tfplan
