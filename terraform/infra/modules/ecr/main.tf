@@ -1,5 +1,8 @@
 variable "repo_name" { type = string }
-variable "tags" { type = map(string) default = {} }
+variable "tags" { 
+  type = map(string) 
+  default = { Name = "devops-microservice" }
+ }
 
 resource "aws_ecr_repository" "this" {
   name                 = var.repo_name

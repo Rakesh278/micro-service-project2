@@ -1,6 +1,9 @@
 variable "iam_username" { type = string }
 variable "cluster_name" { type = string }
-variable "tags" { type = map(string) default = {} }
+variable "tags" { 
+  type = map(string) 
+  default = {} 
+  }
 
 resource "aws_iam_user" "dev_user" {
   name          = var.iam_username

@@ -2,7 +2,10 @@ variable "vpc_cidr" {}
 variable "azs" { type = list(string) }
 variable "public_subnet_cidrs" { type = list(string) }
 variable "private_subnet_cidrs" { type = list(string) }
-variable "tags" { type = map(string) default = {} }
+variable "tags" { 
+  type = map(string) 
+  default = {} 
+  }
 
 resource "aws_vpc" "this" {
   cidr_block           = var.vpc_cidr
@@ -21,7 +24,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = each.key
   map_public_ip_on_launch = true
-  availability_zone       = var.azs[length(keys(aws_subnet.public)) % length(var.azs)]
+  availability_zone       = var.azs[index(var.public_subnet_cidrs, each.key) % length(var.azs)]
   tags = merge(var.tags, { Name = "public-${each.key}" })
 }
 
@@ -29,12 +32,11 @@ resource "aws_subnet" "private" {
   for_each          = toset(var.private_subnet_cidrs)
   vpc_id            = aws_vpc.this.id
   cidr_block        = each.key
-  availability_zone = var.azs[length(keys(aws_subnet.private)) % length(var.azs)]
+  availability_zone = var.azs[index(var.private_subnet_cidrs, each.key) % length(var.azs)]
   tags = merge(var.tags, { Name = "private-${each.key}" })
 }
 
 resource "aws_eip" "nat" {
-  vpc = true
   tags = merge(var.tags, { Name = "nat-eip" })
 }
 

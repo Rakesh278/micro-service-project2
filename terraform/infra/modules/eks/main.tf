@@ -4,7 +4,10 @@ variable "vpc_id" { type = string }
 variable "private_subnet_ids" { type = list(string) }
 variable "node_instance_type" { type = string }
 variable "desired_capacity" { type = number }
-variable "tags" { type = map(string) default = {} }
+variable "tags" { 
+  type = map(string) 
+  default = {} 
+  }
 
 resource "aws_iam_role" "eks_cluster_role" {
   name = "${var.cluster_name}-cluster-role"
