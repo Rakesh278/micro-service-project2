@@ -1,4 +1,4 @@
-# DevOps Microservice Project (AWS + Terraform + EKS + Jenkins + Docker)
+## DevOps Microservice Project (AWS + Terraform + EKS + Jenkins + Docker)
 
 ## Overview
 A single Java microservice deployed on AWS EKS. Infrastructure is provisioned via Terraform (VPC with public/private subnets, IGW, NATGW; EKS; ECR; IAM user + EKS access). CI/CD uses Jenkins to build Docker image on **push to main** and deploy with Helm.
