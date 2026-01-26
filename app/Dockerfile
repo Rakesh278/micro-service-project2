@@ -4,7 +4,7 @@ WORKDIR /workspace
 COPY pom.xml .
 RUN mvn -q -e -DskipTests dependency:go-offline
 COPY src ./src
-RUN mvn -q -e -DskipTests package spring-boot:repackage
+RUN mvn -q -e -DskipTests clean package spring-boot:repackage
 
 # Use distroless for runtime
 FROM gcr.io/distroless/java17:nonroot
