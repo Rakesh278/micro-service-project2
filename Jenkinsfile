@@ -22,6 +22,9 @@ pipeline {
 
     // Bootstrap stage to create S3 + DynamoDB for Terraform backend
     stage('Bootstrap Backend') {
+       when {
+              changeset "**/*.tf"
+            }
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
@@ -34,6 +37,9 @@ pipeline {
     }
 
     stage('Terraform Init & Apply Infra') {
+    when {
+              changeset "**/*.tf"
+            }
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
                           credentialsId: 'aws-creds']]) {
