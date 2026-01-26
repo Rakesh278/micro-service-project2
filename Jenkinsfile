@@ -60,24 +60,31 @@ pipeline {
       }
     }
 
-    stage('Login to ECR') {
-      steps {
-        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
-                          credentialsId: 'aws-creds']]) {
-          script {
-            def ECR_REPO = sh(
-              script: "cd terraform/infra && terraform init -input=false && terraform output -raw ecr_repo_url",
-              returnStdout: true
-            ).trim()
-            env.ECR_REPO = ECR_REPO
-            sh """
-              aws ecr get-login-password --region ${AWS_DEFAULT_REGION} \
-                | docker login --username AWS --password-stdin ${ECR_REPO}
-            """
-          }
-        }
+   stage('Login to ECR') {
+  steps {
+    withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
+                      credentialsId: 'aws-creds']]) {
+      script {
+        // First init the backend
+        sh "cd terraform/infra && terraform init -input=false"
+
+        // Then capture only the output value
+        def ECR_REPO = sh(
+          script: "cd terraform/infra && terraform output -raw ecr_repo_url",
+          returnStdout: true
+        ).trim()
+
+        env.ECR_REPO = ECR_REPO
+
+        // Now login with the correct repo URL
+        sh """
+          aws ecr get-login-password --region ${AWS_DEFAULT_REGION} \
+            | docker login --username AWS --password-stdin ${ECR_REPO}
+        """
       }
     }
+  }
+}
 
     stage('Build Image') {
       steps {
