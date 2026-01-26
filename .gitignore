@@ -23,6 +23,7 @@ TestResults.xml
 # Terraform
 .terraform/
 .terraform.lock.hcl
+terraform.tfvars
 # Build artifacts
 target/
 *.class
