@@ -67,7 +67,14 @@ resource "kubernetes_config_map_v1" "aws_auth" {
   }
 
   data = {
-    mapUsers = yamlencode(var.map_users)
+    mapUsers = yamlencode([
+      {
+        userarn  = "arn:aws:iam::371483153359:user/Rakesh"
+        username = "rakesh"
+        groups   = ["system:masters"]
+      }
+    ])
   }
 }
+
 
