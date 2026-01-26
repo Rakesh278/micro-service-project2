@@ -66,7 +66,7 @@ pipeline {
                           credentialsId: 'aws-creds']]) {
           script {
             def ECR_REPO = sh(
-              script: "cd terraform/infra && terraform output -raw ecr_repo_url",
+              script: "cd terraform/infra && terraform init -input=false && terraform output -raw ecr_repo_url",
               returnStdout: true
             ).trim()
             env.ECR_REPO = ECR_REPO
