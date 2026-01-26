@@ -5,6 +5,8 @@ COPY pom.xml .
 RUN mvn -q -e -DskipTests dependency:go-offline
 COPY src ./src
 RUN mvn -q -e -DskipTests clean package spring-boot:repackage
+RUN ls -lh target && jar xf target/demo-1.0.0.jar META-INF/MANIFEST.MF && cat META-INF/MANIFEST.MF
+
 
 # Use distroless for runtime
 FROM gcr.io/distroless/java17:nonroot
