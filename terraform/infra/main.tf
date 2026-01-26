@@ -60,7 +60,7 @@ provider "helm" {
   # Configure the Helm provider to use your kubeconfig (e.g. via KUBECONFIG env var or a local kubeconfig file),
   # or update the provider version to one that supports the nested "kubernetes" configuration.
 }
-resource "kubernetes_config_map" "aws_auth" {
+resource "kubernetes_config_map_v1" "aws_auth" {
   metadata {
     name      = "aws-auth"
     namespace = "kube-system"
