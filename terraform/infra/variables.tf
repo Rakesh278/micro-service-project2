@@ -45,4 +45,14 @@ variable "ecr_repo_name" {
 variable "account_id" {
   default = "371483153359"
 }
+variable "map_users" {
+  description = "List of IAM users to map into aws-auth"
+  type = list(object({
+    userarn  = string
+    username = string
+    groups   = list(string)
+  }))
+  default = []
+}
+
 
