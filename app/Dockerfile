@@ -17,4 +17,4 @@ WORKDIR /app
 COPY --from=build /workspace/target/demo-1.0.0.jar /app/app.jar
 USER nonroot
 EXPOSE 8080
-ENTRYPOINT ["/usr/bin/java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
